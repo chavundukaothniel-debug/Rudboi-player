@@ -68,6 +68,7 @@ import {
   SpotifyPlaylistPage,
   SpotifySearchView,
 } from './components/SpotifyMainViews';
+import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
 
 const AUDIO_VIDEO_EXT = /\.(mp3|m4a|wav|ogg|flac|aac|opus|amr|mp4|webm|mov|mkv|m4v)$/i;
 
@@ -674,8 +675,8 @@ export default function App() {
       />
 
       {/* SPOTIFY TOP GLOBAL BAR */}
-      <header className="h-16 px-3 sm:px-5 flex items-center justify-between gap-4 shrink-0">
-        <div className="flex items-center gap-3 shrink-0">
+      <header className="h-16 px-2.5 sm:px-5 flex items-center justify-between gap-2 sm:gap-4 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={() => setActiveNav('home')}
@@ -693,7 +694,7 @@ export default function App() {
             type="button"
             onClick={() => setActiveNav('home')}
             title="Home"
-            className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
+            className={`hidden md:flex w-10 h-10 rounded-full items-center justify-center transition-colors ${
               activeNav === 'home'
                 ? 'bg-slate-900 text-white dark:bg-[#242424] dark:text-white'
                 : 'bg-white dark:bg-[#1F1F1F] text-slate-600 dark:text-zinc-300 hover:scale-105'
@@ -730,12 +731,14 @@ export default function App() {
           </button>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <PWAInstallButton variant="header" />
+
           <button
             type="button"
             onClick={() => setActiveNav('device')}
             title="On This Phone Smart Library"
-            className="h-10 px-3 rounded-full bg-white dark:bg-[#1F1F1F] border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-zinc-200 inline-flex items-center gap-1.5 hover:scale-[1.02] transition-transform whitespace-nowrap"
+            className="h-9 sm:h-10 px-2.5 sm:px-3 rounded-full bg-white dark:bg-[#1F1F1F] border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-zinc-200 inline-flex items-center gap-1.5 hover:scale-[1.02] transition-transform whitespace-nowrap"
           >
             <Smartphone className="w-3.5 h-3.5 text-[#1DB954]" />
             <span className="hidden lg:inline">Phone ({phoneItems.length})</span>
@@ -745,7 +748,7 @@ export default function App() {
             type="button"
             onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
             title={theme === 'light' ? 'Switch to Dark Theme' : 'Switch to Light Theme'}
-            className="h-10 px-3 rounded-full bg-white dark:bg-[#1F1F1F] border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-zinc-200 inline-flex items-center gap-1.5 hover:scale-[1.02] transition-transform whitespace-nowrap"
+            className="h-9 sm:h-10 px-2.5 sm:px-3 rounded-full bg-white dark:bg-[#1F1F1F] border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-zinc-200 inline-flex items-center gap-1.5 hover:scale-[1.02] transition-transform whitespace-nowrap"
           >
             {theme === 'light' ? (
               <>
@@ -764,7 +767,7 @@ export default function App() {
             type="button"
             onClick={() => setCarModeOpen(true)}
             title="Car Mode"
-            className="w-10 h-10 rounded-full bg-white dark:bg-[#1F1F1F] border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-zinc-200 hover:scale-105 transition-transform"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white dark:bg-[#1F1F1F] border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-zinc-200 hover:scale-105 transition-transform"
           >
             <Car className="w-4 h-4" />
           </button>
@@ -772,7 +775,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setNowPlayingOpen(true)}
-            className="h-10 px-4 rounded-full bg-slate-900 dark:bg-white text-white dark:text-black text-xs font-bold inline-flex items-center gap-2 hover:scale-[1.02] transition-transform whitespace-nowrap"
+            className="h-9 sm:h-10 px-3 sm:px-4 rounded-full bg-slate-900 dark:bg-white text-white dark:text-black text-xs font-bold inline-flex items-center gap-1.5 sm:gap-2 hover:scale-[1.02] transition-transform whitespace-nowrap"
           >
             <Disc3 className="w-4 h-4" />
             <span>Turntable</span>
@@ -1412,6 +1415,8 @@ export default function App() {
           {toastMsg}
         </div>
       )}
+
+      <OfflineIndicator />
     </div>
   );
 }

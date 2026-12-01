@@ -17,6 +17,7 @@ import { MediaItem, Playlist, SmartCategory } from '../types/media';
 import { SMART_CATEGORY_META } from '../utils/smartCategorizer';
 import { formatBytes } from '../utils/format';
 import { TrackRow } from './TrackRow';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface PhoneLibraryViewProps {
   catalog: MediaItem[];
@@ -190,6 +191,9 @@ export const PhoneLibraryView: React.FC<PhoneLibraryViewProps> = ({
           )}
         </div>
       </div>
+
+      {/* Install on Phone Banner (automatically hidden when already installed) */}
+      <PWAInstallButton variant="banner" />
 
       {/* Smart Category Cards */}
       <section className="space-y-3">
