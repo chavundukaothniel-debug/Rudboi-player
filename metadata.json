@@ -1,0 +1,6 @@
+{
+  "name": "Rudboi Player",
+  "description": "Music and video player with seamless video-to-audio switching, offline downloads, DJ mixer, equalizer, and custom Rudboi & Manchester United vinyl turntables.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
