@@ -1,0 +1,9 @@
+{
+  "appId": "com.rudboi.player",
+  "appName": "Rudboi Player",
+  "webDir": "dist",
+  "backgroundColor": "#0a0816",
+  "android": {
+    "allowMixedContent": false
+  }
+}
